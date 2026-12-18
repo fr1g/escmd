@@ -1,0 +1,19 @@
+{
+  "name": "escmd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform `es` Node launcher with preloaded es-toolkit and ~/.escmd plugin globals",
+  "bin": {
+    "es": "bin/es.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "escmd:install": "node scripts/install.mjs",
+    "escmd:uninstall": "node scripts/uninstall.mjs",
+    "test": "node --test"
+  }
+}
