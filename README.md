@@ -77,7 +77,7 @@ es path                     # 在文件管理器中打开 ~/.escmd（不存在�
 es plugin <name> <alias>    # 注册全局别名（见下）
 ```
 
-每次启动 `es` 会在 stderr 输出两行启动信息：
+启动 Node（`es` REPL、`es <script>`、`es -e ...`）时会在 stderr 输出两行启动信息；`es help`、`es reload`、`es path`、`es plugin` 等子命令不输出：
 
 ```
 [ES] ESCMD version 0.1.0

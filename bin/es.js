@@ -33,8 +33,6 @@ function buildNodePath() {
 
 /// Agent:::main es 命令入口分发
 async function main() {
-  process.stderr.write(`[ES] ESCMD version ${pkgVersion}\n`);
-  process.stderr.write('[ES] Loading node with pre-imports\n');
   const args = process.argv.slice(2);
   const first = args[0];
 
@@ -111,6 +109,8 @@ async function main() {
     process.exit(result.code);
   }
 
+  process.stderr.write(`[ES] ESCMD version ${pkgVersion}\n`);
+  process.stderr.write('[ES] Loading node with pre-imports\n');
   const env = { ...process.env, NODE_PATH: buildNodePath() };
   const preload = path.join(pkgRoot, 'src', 'preload.cjs');
   const child = spawnSync(process.execPath, ['--require', preload, ...args], {
