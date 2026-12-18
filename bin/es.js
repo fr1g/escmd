@@ -11,7 +11,7 @@ const pkgRoot = path.resolve(__dirname, '..');
 const pkgVersion = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'package.json'), 'utf8')).version;
 
 const { getGlobalRoots } = requireCjs('../src/global-roots.cjs');
-const { load, formatReport } = requireCjs('../src/loader.cjs');
+const { load, formatReport, resolveHome } = requireCjs('../src/loader.cjs');
 const { getHelpText } = requireCjs('../src/cli-help.cjs');
 const { runPlugin } = requireCjs('../src/plugin.cjs');
 
@@ -53,6 +53,43 @@ async function main() {
     for (const warning of report.warnings) process.stderr.write(`${warning}\n`);
     for (const error of report.errors) process.stderr.write(`${error}\n`);
     process.exit(report.ok ? 0 : 1);
+  }
+
+  if (first === 'path') {
+    if (args.length > 1) {
+      process.stderr.write('[ES] 用法: es path\n');
+      process.exit(1);
+    }
+    const home = resolveHome();
+    try {
+      fs.mkdirSync(home, { recursive: true });
+    } catch (error) {
+      process.stderr.write(`[ES] 创建目录失败: ${error.message}\n`);
+      process.exit(1);
+    }
+    process.stdout.write(`${home}\n`);
+    let command;
+    let commandArgs;
+    if (process.platform === 'darwin') {
+      command = 'open';
+      commandArgs = [home];
+    } else if (process.platform === 'win32') {
+      command = 'explorer.exe';
+      commandArgs = [home];
+    } else {
+      command = 'xdg-open';
+      commandArgs = [home];
+    }
+    const opened = spawnSync(command, commandArgs, { stdio: 'ignore' });
+    if (opened.error) {
+      process.stderr.write(`[ES] 无法打开目录 ${home}: ${opened.error.message}\n`);
+      process.exit(1);
+    }
+    if (process.platform !== 'win32' && typeof opened.status === 'number' && opened.status !== 0) {
+      process.stderr.write(`[ES] 无法打开目录 ${home}: ${command} 退出码 ${opened.status}\n`);
+      process.exit(1);
+    }
+    process.exit(0);
   }
 
   if (first === 'plugin') {

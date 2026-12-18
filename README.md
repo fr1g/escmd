@@ -73,6 +73,7 @@ es script.js [args...]      # 运行脚本
 es -e "es.chunk([1,2,3],2)" # 透传给 node 执行代码
 es help                     # 显示 escmd 帮助
 es reload                   # 校验加载 ~/.escmd 并打印报告
+es path                     # 在文件管理器中打开 ~/.escmd（不存在会自动创建）
 es plugin <name> <alias>    # 注册全局别名（见下）
 ```
 
@@ -190,6 +191,14 @@ es reload
 警告/错误输出到 stderr；有任何配置/模块/包加载错误时退出码为 1，否则为 0。
 
 > `es reload` 是新的加载校验：它不会热更新已经打开的 `es` 会话；已开的会话需要重新启动 `es` 才会拿到新的全局变量。
+
+### 打开配置目录：`es path`
+
+```sh
+es path
+```
+
+会确保 `~/.escmd` 存在（不存在则创建），打印目录路径到 stdout，并用系统文件管理器打开（macOS Finder `open`、Windows `explorer.exe`、Linux `xdg-open`）。
 
 ## `es plugin <packageName> <alias>`
 

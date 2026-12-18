@@ -10,6 +10,7 @@ function getHelpText() {
     '  es <script.js> [args...]  运行 Node 脚本',
     '  es -e "<code>"            执行一段代码（其余参数透传给 node）',
     '  es reload                 重新加载 ~/.escmd 并打印加载结果（校验用）',
+    '  es path                   在文件管理器中打开 ~/.escmd（不存在会自动创建）',
     '  es plugin <packageName> <alias>',
     '                            把 ~/.escmd 内 JS 文件或全局 npm 包的主导出',
     '                            注册为名为 alias 的全局变量',
